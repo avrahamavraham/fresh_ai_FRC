@@ -1,0 +1,28 @@
+# Python bytecode & caches
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Local scouting outputs & media
+*.mp4
+*.mov
+*.mkv
+*.pt
+*.onnx
+scout.db
+events.csv
+robots.jsonl
+pieces.jsonl
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

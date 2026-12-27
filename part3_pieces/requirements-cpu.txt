@@ -1,0 +1,5 @@
+# Optional lightweight local CPU dependencies.
+# Core tests and schema/config/tracking helpers use Python stdlib only.
+# Add these only if you want to run classical CV (--mode cv) locally.
+numpy>=1.24,<3
+opencv-python-headless>=4.8

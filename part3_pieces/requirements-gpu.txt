@@ -1,0 +1,6 @@
+# GPU dependencies for Google Colab / Kaggle T4 GPU ONLY.
+# DO NOT install these on a local CPU-only machine.
+ultralytics>=8.3.0
+supervision>=0.23.0
+opencv-python-headless>=4.8
+numpy>=1.24,<3

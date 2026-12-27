@@ -1,0 +1,9 @@
+# Lightweight local CPU dependencies for part1_cad/extract_game_piece.py.
+# Do NOT install torch, ultralytics, or Blender locally — run GPU steps on Colab/Kaggle.
+numpy>=1.24
+trimesh>=4.0
+Pillow>=10.0
+
+# Optional for GPU/OpenGL offscreen thumbnails in trimesh (software fallback works without these):
+# pyrender>=0.1.45
+# pyglet<2

@@ -1,0 +1,151 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://frc-auto-scouting.local/contracts/game_piece.schema.json",
+  "title": "FRC Game Piece Contract",
+  "description": "Standardized Day-1 game piece definition shared across CAD extraction, synthetic dataset generation, open-vocabulary detection, tracking, and scoring logic.",
+  "type": "object",
+  "required": [
+    "name",
+    "shape",
+    "dimensions_m",
+    "text_prompts",
+    "hsv_range",
+    "reference_renders",
+    "scoring_zones"
+  ],
+  "additionalProperties": true,
+  "properties": {
+    "schema_version": {
+      "type": "string",
+      "description": "Semantic version of the game_piece contract."
+    },
+    "game_year": {
+      "type": "integer",
+      "minimum": 2000,
+      "maximum": 2100
+    },
+    "game_name": {
+      "type": "string"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Short lowercase identifier for the game piece (e.g. 'fuel', 'note', 'algae')."
+    },
+    "shape": {
+      "type": "string",
+      "enum": ["sphere", "cylinder", "torus", "cube", "box", "cone", "custom"],
+      "description": "Canonical primitive shape category for heuristics and physics priors."
+    },
+    "dimensions_m": {
+      "type": "array",
+      "description": "Axis-aligned bounding box extents [x, y, z] in meters.",
+      "items": {
+        "type": "number",
+        "exclusiveMinimum": 0
+      },
+      "minItems": 3,
+      "maxItems": 3
+    },
+    "text_prompts": {
+      "type": "array",
+      "description": "2 to 3 short, concrete open-vocabulary detection prompts (e.g. Grounding DINO / OWLv2 / YOLO-World).",
+      "items": {
+        "type": "string",
+        "minLength": 2,
+        "maxLength": 64
+      },
+      "minItems": 2,
+      "maxItems": 3
+    },
+    "hsv_range": {
+      "type": "object",
+      "description": "OpenCV HSV color bounds (H: 0..179, S: 0..255, V: 0..255).",
+      "required": ["low", "high"],
+      "additionalProperties": false,
+      "properties": {
+        "low": {
+          "type": "array",
+          "items": { "type": "integer", "minimum": 0, "maximum": 255 },
+          "minItems": 3,
+          "maxItems": 3
+        },
+        "high": {
+          "type": "array",
+          "items": { "type": "integer", "minimum": 0, "maximum": 255 },
+          "minItems": 3,
+          "maxItems": 3
+        }
+      }
+    },
+    "reference_renders": {
+      "type": "array",
+      "description": "Workspace-relative paths to clean front/side/iso PNG reference thumbnails.",
+      "items": {
+        "type": "string",
+        "pattern": "\\.png$"
+      },
+      "minItems": 1
+    },
+    "scoring_zones": {
+      "type": "array",
+      "description": "3D scoring volumes in FRC field meters (origin convention documented in field_frame).",
+      "items": {
+        "type": "object",
+        "required": ["name", "type"],
+        "properties": {
+          "name": { "type": "string", "minLength": 1 },
+          "alliance": { "type": "string", "enum": ["blue", "red", "both", "neutral"] },
+          "type": { "type": "string", "enum": ["box", "cylinder"] },
+          "points": { "type": "number", "minimum": 0 },
+          "center_m": {
+            "type": "array",
+            "items": { "type": "number" },
+            "minItems": 3,
+            "maxItems": 3
+          },
+          "size_m": {
+            "type": "array",
+            "description": "For type='box': [dx, dy, dz] full extents in meters.",
+            "items": { "type": "number", "exclusiveMinimum": 0 },
+            "minItems": 3,
+            "maxItems": 3
+          },
+          "radius_m": {
+            "type": "number",
+            "exclusiveMinimum": 0,
+            "description": "For type='cylinder': radius in meters."
+          },
+          "height_m": {
+            "type": "number",
+            "exclusiveMinimum": 0,
+            "description": "For type='cylinder': full height in meters."
+          },
+          "notes": { "type": "string" }
+        },
+        "allOf": [
+          {
+            "if": { "properties": { "type": { "const": "box" } } },
+            "then": { "required": ["center_m", "size_m"] }
+          },
+          {
+            "if": { "properties": { "type": { "const": "cylinder" } } },
+            "then": { "required": ["center_m", "radius_m", "height_m"] }
+          }
+        ]
+      }
+    },
+    "source_model": {
+      "type": "object",
+      "properties": {
+        "path": { "type": "string" },
+        "units": { "type": "string", "enum": ["m", "cm", "mm", "in"] },
+        "color_source": { "type": "string" },
+        "watertight": { "type": "boolean" },
+        "vertex_count": { "type": "integer", "minimum": 0 },
+        "face_count": { "type": "integer", "minimum": 0 },
+        "volume_m3": { "type": ["number", "null"] }
+      }
+    }
+  }
+}

@@ -1,0 +1,10 @@
+{"frame":0,"match_time_s":0.0,"period":"auto","track_id":1,"team_number":254,"alliance":"blue","bbox_xyxy":[180.0,540.0,260.0,650.0],"x_m":1.2,"y_m":6.4,"confidence":0.93}
+{"frame":0,"match_time_s":0.0,"period":"auto","track_id":2,"team_number":1678,"alliance":"blue","bbox_xyxy":[185.0,420.0,265.0,530.0],"x_m":1.25,"y_m":4.1,"confidence":0.91}
+{"frame":0,"match_time_s":0.0,"period":"auto","track_id":3,"team_number":2910,"alliance":"blue","bbox_xyxy":[190.0,300.0,270.0,410.0],"x_m":1.3,"y_m":1.8,"confidence":0.89}
+{"frame":0,"match_time_s":0.0,"period":"auto","track_id":4,"team_number":1323,"alliance":"red","bbox_xyxy":[1650.0,540.0,1730.0,650.0],"x_m":15.3,"y_m":6.35,"confidence":0.94}
+{"frame":0,"match_time_s":0.0,"period":"auto","track_id":5,"team_number":4414,"alliance":"red","bbox_xyxy":[1645.0,420.0,1725.0,530.0],"x_m":15.25,"y_m":4.05,"confidence":0.9}
+{"frame":0,"match_time_s":0.0,"period":"auto","track_id":6,"team_number":2056,"alliance":"red","bbox_xyxy":[1640.0,300.0,1720.0,410.0],"x_m":15.2,"y_m":1.75,"confidence":0.88}
+{"frame":1,"match_time_s":0.0333,"period":"auto","track_id":1,"team_number":254,"alliance":"blue","bbox_xyxy":[184.0,538.0,264.0,648.0],"x_m":1.28,"y_m":6.38,"confidence":0.92}
+{"frame":1,"match_time_s":0.0333,"period":"auto","track_id":4,"team_number":1323,"alliance":"red","bbox_xyxy":[1645.0,538.0,1725.0,648.0],"x_m":15.21,"y_m":6.33,"confidence":0.93}
+{"frame":450,"match_time_s":15.0,"period":"teleop","track_id":1,"team_number":254,"alliance":"blue","bbox_xyxy":[620.0,470.0,710.0,590.0],"x_m":5.4,"y_m":4.9,"confidence":0.95}
+{"frame":450,"match_time_s":15.0,"period":"teleop","track_id":4,"team_number":1323,"alliance":"red","bbox_xyxy":[1190.0,460.0,1280.0,580.0],"x_m":10.8,"y_m":4.85,"confidence":0.92}

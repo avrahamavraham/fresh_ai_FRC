@@ -1,0 +1,78 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/frcFrashAIscouting/contracts/robots.schema.json",
+  "title": "FRC Robot Observation (robots.jsonl record)",
+  "description": "One JSON object per line in robots.jsonl, produced by part2_robots and consumed by part4_logic.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "frame",
+    "match_time_s",
+    "period",
+    "track_id",
+    "team_number",
+    "alliance",
+    "bbox_xyxy",
+    "x_m",
+    "y_m",
+    "confidence"
+  ],
+  "properties": {
+    "frame": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Zero-based video frame index."
+    },
+    "match_time_s": {
+      "type": "number",
+      "minimum": 0.0,
+      "description": "Elapsed match time in seconds from the start of auto (0.0s), excluding any broadcast pause between auto and teleop."
+    },
+    "period": {
+      "type": "string",
+      "enum": ["auto", "teleop", "pause", "unknown"],
+      "description": "FRC match period derived from the broadcast clock sync state machine."
+    },
+    "track_id": {
+      "type": "integer",
+      "description": "Persistent ByteTrack tracklet ID within the match video."
+    },
+    "team_number": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Assigned FRC team number (0 when unresolved)."
+    },
+    "alliance": {
+      "type": "string",
+      "enum": ["red", "blue", "unknown"],
+      "description": "Alliance bumper color classification from lower-third HSV ratio."
+    },
+    "bbox_xyxy": {
+      "type": "array",
+      "prefixItems": [
+        { "type": "number" },
+        { "type": "number" },
+        { "type": "number" },
+        { "type": "number" }
+      ],
+      "items": false,
+      "minItems": 4,
+      "maxItems": 4,
+      "description": "Robot bounding box in 1080p pixel coordinates: [x1, y1, x2, y2]."
+    },
+    "x_m": {
+      "type": "number",
+      "description": "Projected robot ground-contact (bottom-center) field X coordinate in meters."
+    },
+    "y_m": {
+      "type": "number",
+      "description": "Projected robot ground-contact (bottom-center) field Y coordinate in meters."
+    },
+    "confidence": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0,
+      "description": "Detector confidence score in [0.0, 1.0]."
+    }
+  }
+}
