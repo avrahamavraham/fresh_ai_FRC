@@ -1,64 +1,75 @@
 {
   "schema_version": "1.0.0",
-  "game_year": 2026,
-  "game_name": "REBUILT",
-  "name": "fuel",
-  "shape": "sphere",
-  "dimensions_m": [0.1501, 0.1501, 0.1501],
+  "game_year": 2025,
+  "game_name": "REEFSCAPE",
+  "name": "coral",
+  "shape": "cylinder",
+  "dimensions_m": [
+    0.1143,
+    0.1143,
+    0.3016
+  ],
   "text_prompts": [
-    "yellow foam ball",
-    "yellow FRC fuel ball",
-    "bright yellow sphere"
+    "white PVC pipe",
+    "white FRC coral tube",
+    "short white cylinder"
   ],
   "hsv_range": {
-    "low": [20, 120, 120],
-    "high": [38, 255, 255]
+    "low": [
+      0,
+      0,
+      180
+    ],
+    "high": [
+      179,
+      55,
+      255
+    ]
   },
   "reference_renders": [
-    "part1_cad/renders/fuel/front.png",
-    "part1_cad/renders/fuel/side.png",
-    "part1_cad/renders/fuel/iso.png"
+    "part1_cad/renders/coral/front.png",
+    "part1_cad/renders/coral/side.png",
+    "part1_cad/renders/coral/iso.png"
   ],
   "scoring_zones": [
     {
-      "name": "blue_hub_top_opening",
+      "name": "blue_reef_coral",
       "alliance": "blue",
       "type": "cylinder",
-      "points": 1,
-      "center_m": [4.62, 4.035, 1.83],
-      "radius_m": 0.53,
-      "height_m": 0.30,
-      "notes": "Placeholder coordinates derived from 2026 REBUILT manual (Hub 47x47 in footprint, 41.7 in hexagonal top opening approximated as cylinder r=0.53m, front rim ~72 in = 1.83m off carpet, centered ~158.6 in = 4.03m from Blue Alliance Wall). Verify exact field origin and Y-center against official CAD before match use."
+      "points": 4,
+      "center_m": [
+        4.49,
+        4.026,
+        0.9
+      ],
+      "radius_m": 0.95,
+      "height_m": 1.8,
+      "notes": "Placeholder Blue Reef envelope (~1.66 m hex face-to-face, L1-L4 branches up to ~1.83 m off carpet) on 17.548 m x 8.052 m field. Verify exact Reef center against 2025 REEFSCAPE ARENA Layout & AprilTag CAD before match use."
     },
     {
-      "name": "red_hub_top_opening",
+      "name": "red_reef_coral",
       "alliance": "red",
       "type": "cylinder",
-      "points": 1,
-      "center_m": [11.92, 4.035, 1.83],
-      "radius_m": 0.53,
-      "height_m": 0.30,
-      "notes": "Mirrored placeholder for Red Hub assuming 16.54 m field length. Verify exact field length and Y-center against official 2026 field drawings."
-    },
-    {
-      "name": "blue_alliance_zone",
-      "alliance": "blue",
-      "type": "box",
-      "points": 0,
-      "center_m": [2.015, 4.035, 0.90],
-      "size_m": [4.03, 8.07, 1.80],
-      "notes": "Approximate 158.6 in x 317.7 in Alliance Zone volume (scoring region reference, points=0)."
+      "points": 4,
+      "center_m": [
+        13.06,
+        4.026,
+        0.9
+      ],
+      "radius_m": 0.95,
+      "height_m": 1.8,
+      "notes": "Mirrored placeholder for Red Reef on 17.548 m x 8.052 m field. Verify exact center against official 2025 field drawings."
     }
   ],
   "source_model": {
-    "path": "models/am-5801_fuel.stl",
+    "path": "models/am-5601_coral.stl",
     "units": "m",
-    "color_source": "cli_override_yellow_am-5801",
+    "color_source": "cli_override_white_pvc_am-5601",
     "watertight": true,
     "vertex_count": 0,
     "face_count": 0,
-    "volume_m3": 0.00177,
-    "part_number": "am-5801",
-    "notes": "Official AndyMark am-5801 5.91 in (15.01 cm) yellow high-density foam ball. Replace source_model metrics by running part1_cad/extract_game_piece.py on the actual kickoff CAD file."
+    "volume_m3": 0.00064,
+    "part_number": "am-5601",
+    "notes": "Official AndyMark am-5601 2025 REEFSCAPE CORAL: 11.875 in (30.16 cm) length, 4.5 in (11.43 cm) OD / 4.0 in ID Schedule 40 PVC pipe. Replace vertex/face counts and renders by running part1_cad/extract_game_piece.py on the kickoff CAD file."
   }
 }
