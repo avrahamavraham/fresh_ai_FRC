@@ -5,9 +5,9 @@
   "name": "coral",
   "shape": "cylinder",
   "dimensions_m": [
-    0.1143,
-    0.1143,
-    0.3016
+    2.90322,
+    2.8951,
+    7.66127
   ],
   "text_prompts": [
     "white PVC pipe",
@@ -62,14 +62,12 @@
     }
   ],
   "source_model": {
-    "path": "models/am-5601_coral.stl",
-    "units": "m",
-    "color_source": "cli_override_white_pvc_am-5601",
+    "path": "Coral.STL",
+    "units": "in",
+    "color_source": "cli_hsv",
     "watertight": true,
-    "vertex_count": 0,
-    "face_count": 0,
-    "volume_m3": 0.00064,
-    "part_number": "am-5601",
-    "notes": "Official AndyMark am-5601 2025 REEFSCAPE CORAL: 11.875 in (30.16 cm) length, 4.5 in (11.43 cm) OD / 4.0 in ID Schedule 40 PVC pipe. Replace vertex/face counts and renders by running part1_cad/extract_game_piece.py on the kickoff CAD file."
+    "vertex_count": 164,
+    "face_count": 328,
+    "volume_m3": 10.619868
   }
 }

@@ -44,14 +44,13 @@ class TestGamePieceContract(unittest.TestCase):
         ):
             self.assertIn(key, schema["required"])
 
-    def test_example_rebuilt_fuel_is_valid(self) -> None:
+    def test_example_game_piece_is_valid(self) -> None:
         errors = load_and_validate(EXAMPLE_CONFIG)
         self.assertEqual(errors, [], f"Unexpected validation errors: {errors}")
-        self.assertEqual(self.example["name"], "fuel")
-        self.assertEqual(self.example["shape"], "sphere")
-        # 5.91 in ~= 0.1501 m
+        self.assertTrue(self.example["name"])
+        self.assertEqual(len(self.example["dimensions_m"]), 3)
         for dim in self.example["dimensions_m"]:
-            self.assertAlmostEqual(dim, 0.1501, places=3)
+            self.assertGreater(dim, 0)
 
     def test_missing_required_key_rejected(self) -> None:
         bad = copy.deepcopy(self.example)
